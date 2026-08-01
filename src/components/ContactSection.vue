@@ -58,7 +58,6 @@ defineEmits(['open-help'])
   font-size: 11px;
   color: var(--muted);
   text-align: center;
-  opacity: 0.55;
   letter-spacing: 0.05em;
 }
 

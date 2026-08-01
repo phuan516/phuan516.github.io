@@ -40,7 +40,7 @@ import SectionBlock from './SectionBlock.vue'
 }
 
 .about-intro {
-  max-width: 680px;
+  max-width: 62ch;
   font-size: 15.5px;
   line-height: 1.7;
   color: var(--ink);

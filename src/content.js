@@ -17,7 +17,7 @@ export const resume = {
     {
       role: 'Full Stack Developer',
       company: 'Steelhaus Technologies',
-      period: 'Mar 2025 — Apr 2026',
+      period: 'Mar 2025 — Present',
       location: 'Calgary, AB',
       bullets: [
         'Built features supporting employee compliance, training, certification, and maintenance workflows — streamlining oversight for 400+ employees and assets.',
