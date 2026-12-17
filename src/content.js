@@ -15,9 +15,22 @@ export const resume = {
   ],
   experience: [
     {
+      role: 'Product Engineer',
+      company: 'Thrive Creative',
+      period: 'Jul 2026 — Sep 2026',
+      location: 'Calgary, AB',
+      bullets: [
+        'Owned product design, UI/UX, and full-stack build in TypeScript on a Next.js frontend and microservice backend across two embedded client engagements, running discovery, interviewing stakeholders, and auditing existing codebases and processes to identify pain points before shipping rapid prototypes to validate direction.',
+        "Uncovered through prototyping that a client's proposed process redesign didn't match their actual needs, and designed and delivered a revised solution that better fit their workflow.",
+        'Used AI coding tools (Claude) for rapid prototyping across both engagements, accelerating client sign-off cycles.',
+        'Navigated frequent shifts in client requirements and design direction, managing scope conversations to keep delivery aligned with stakeholder intent.',
+      ],
+      stack: ['TypeScript', 'Next.js', 'Microservices', 'Claude Code'],
+    },
+    {
       role: 'Full Stack Developer',
       company: 'Steelhaus Technologies',
-      period: 'Mar 2025 — Present',
+      period: 'Mar 2025 — Apr 2026',
       location: 'Calgary, AB',
       bullets: [
         'Built features supporting employee compliance, training, certification, and maintenance workflows — streamlining oversight for 400+ employees and assets.',
