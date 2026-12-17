@@ -17,7 +17,7 @@ defineProps({ id: { type: String, required: true }, label: { type: String, requi
 
 .section-heading {
   position: sticky;
-  top: 2rem;
+  top: calc(2rem + var(--bar-h, 0px));
   align-self: start;
   font-size: var(--text-xl);
   line-height: 1;
@@ -29,6 +29,18 @@ defineProps({ id: { type: String, required: true }, label: { type: String, requi
 }
 
 @media (max-width: 760px) {
+  .section-heading {
+    position: static;
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* With the side menu showing where you are, headings move above their content
+   so the left column belongs to the menu alone (matches SectionNav's media query) */
+@media (min-width: 761px) and (min-height: 560px) {
+  .section-heading,
+  .section-body { grid-column: 2; }
+
   .section-heading {
     position: static;
     margin-bottom: 2.5rem;

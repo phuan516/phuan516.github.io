@@ -19,8 +19,8 @@
       </div>
       <p class="project-blurb">{{ p.blurb }}</p>
       <p class="project-links">
-        <a v-if="p.site" :href="`https://${p.site}`" target="_blank" rel="noopener noreferrer">Live site</a>
-        <a v-if="p.link" :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a v-if="p.site" :href="`https://${p.site}`" class="link--target" target="_blank" rel="noopener noreferrer">Live site</a>
+        <a v-if="p.link" :href="`https://${p.link}`" class="link--target" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span v-if="!p.site && !p.link" class="muted">{{ p.status }}</span>
       </p>
       <div :id="detailId(p)" class="project-detail">
@@ -104,9 +104,11 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.5rem;
-  margin-top: var(--gap-tight);
+  /* Links carry 0.625rem hit padding; pull the row back so it sits where the text would */
+  margin-block: calc(var(--gap-tight) - 0.625rem) -0.625rem;
   font-size: var(--text-sm);
 }
+.project-links > span { padding-block: 0.625rem; }
 
 /* Closed rows keep the description in the DOM at zero height, so opening can slide */
 .project-detail {

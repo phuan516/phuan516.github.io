@@ -2,6 +2,7 @@
   <div class="site">
     <a href="#main" class="skip-link">Skip to content</a>
     <NavBar :theme="theme" @toggle-theme="toggleTheme" />
+    <SectionNav :theme="theme" @toggle-theme="toggleTheme" />
     <main id="main" tabindex="-1">
       <HeroSection />
       <ExperienceSection id="experience" label="Experience" :items="resume.experience" />
@@ -22,6 +23,7 @@
 import { ref, nextTick } from 'vue'
 import { resume } from './content.js'
 import NavBar from './components/NavBar.vue'
+import SectionNav from './components/SectionNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'

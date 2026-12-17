@@ -55,7 +55,10 @@ One self-hosted family, two weights (400 and 500). Hierarchy comes from size fir
 None. No shadows, rules, boxes or badges.
 
 ## Components
-- **Section:** 1:2 grid, name pinned left while content scrolls right. Collapses to one column at 760px.
+- **Section:** 1:2 grid. On screens at least 761px wide and 560px tall the heading sits above its content in the right column, because the left column belongs to the section menu; elsewhere the heading is pinned in the left column (below the top bar) or, under 760px wide, stacks above the content.
+- **Hero:** fills the screen on landscape displays and is capped at 75% of the width on tall ones, so portrait screens never open on a blank page.
+- **Tap areas:** every standalone link and button is at least 44px tall; hit padding is pulled back with negative margins so text spacing is unchanged.
+- **Section menu:** on wide, tall screens it is a vertical list pinned to the top of the left column, its first item level with the section headings, appearing once the hero facts have scrolled past that corner; on phones and short screens it is the site header from the start (the wide-screen link row is hidden there): a slim bar reading "Peter Huang" until the first section, then the current section's name, with a Sections button that opens the full list over the whole screen (page scroll held still; closes on a pick, Close, Escape, or a layout change). The current section gets the ink underline and `aria-current`. Includes the theme switch.
 - **Project:** name, year, blurb and links always visible; the + button opens the description, one at a time, and the others turn grey.
 - **Links:** a 1px grey underline at rest; on hover an ink line draws over it from the left. Navigation links rest without one. The big contact email uses 2px.
 - **Standalone links and text buttons** (nav, theme, Copy, Back to top) get a 44px tall hit area via `.link--target`; inline links in text keep their natural size.
@@ -72,4 +75,5 @@ One curve for everything, `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)); arrivals
 - **Theme switch:** the new theme spreads in a circle from the toggle (View Transitions, 650ms).
 - **Project:** the description slides open on grid rows; the + rotates into a −; other rows fade to grey.
 - **Links:** the underline draws in over 350ms and retracts in 200ms.
+- **Section menu:** items slide in from the left 30ms apart on wide screens; the phone bar slides down from the top, and the open list's items drop in 30ms apart. The current section name in the bar rolls through a mask like the headline: up when reading on, down when going back (crossfade under reduced motion).
 - **Reduced motion:** the headline fades instead of rising, the theme switches instantly, and projects fade open without sliding.

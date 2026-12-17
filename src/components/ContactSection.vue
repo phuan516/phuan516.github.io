@@ -6,8 +6,8 @@
       <span class="visually-hidden" aria-live="polite">{{ announcements[state] }}</span>
     </div>
     <ul class="contact-links">
-      <li><a :href="`https://github.com/${resume.github}`" target="_blank" rel="noopener noreferrer">github.com/{{ resume.github }}</a></li>
-      <li><a :href="`https://linkedin.com/in/${resume.linkedin}`" target="_blank" rel="noopener noreferrer">linkedin.com/in/{{ resume.linkedin }}</a></li>
+      <li><a :href="`https://github.com/${resume.github}`" class="link--target" target="_blank" rel="noopener noreferrer">github.com/{{ resume.github }}</a></li>
+      <li><a :href="`https://linkedin.com/in/${resume.linkedin}`" class="link--target" target="_blank" rel="noopener noreferrer">linkedin.com/in/{{ resume.linkedin }}</a></li>
     </ul>
   </SectionBlock>
 </template>
@@ -56,15 +56,6 @@ async function copyEmail() {
 }
 .contact-copy:hover { color: var(--ink); }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .contact-email {
   display: inline-block;
   font-size: clamp(1.5rem, 5vw, 3.5rem);
@@ -72,13 +63,15 @@ async function copyEmail() {
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
   --underline: 2px;
-  padding-bottom: 0.05em;
+  /* 44px tap area on phones without shifting the layout or the underline */
+  padding-block: 0.625rem calc(0.625rem + 0.05em);
+  margin-block: -0.625rem;
+  background-position: 0 calc(100% - 0.625rem);
 }
 
 .contact-links {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 2.5rem;
+  margin-top: calc(2.5rem - 0.625rem);
   overflow-wrap: anywhere;
 }
 </style>

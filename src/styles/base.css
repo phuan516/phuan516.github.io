@@ -8,6 +8,14 @@
   html { scroll-behavior: smooth; }
 }
 
+/* Height of the section bar pinned to the top on phones and short screens */
+@media not ((min-width: 761px) and (min-height: 560px)) {
+  html {
+    --bar-h: 2.75rem;
+    scroll-padding-top: var(--bar-h);
+  }
+}
+
 body {
   font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
   font-size: var(--text-md);
@@ -104,6 +112,15 @@ button {
 }
 
 .accent { color: var(--accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .grid {
   display: grid;

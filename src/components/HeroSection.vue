@@ -11,7 +11,7 @@
       </ul>
       <ul class="accent">
         <li>{{ resume.status }}</li>
-        <li><a :href="`mailto:${resume.email}`">{{ resume.email }}</a></li>
+        <li><a :href="`mailto:${resume.email}`" class="link--target hero-email">{{ resume.email }}</a></li>
       </ul>
     </div>
   </header>
@@ -34,7 +34,8 @@ import SectionBlock from './SectionBlock.vue'
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: calc(100svh - 4rem);
+  /* Full screen on wide displays; on tall ones a full screen would be mostly blank */
+  min-height: min(calc(100svh - 4rem), 75vw);
   padding: 6rem 0 3rem;
   margin-bottom: var(--gap-section);
 }
@@ -89,18 +90,10 @@ import SectionBlock from './SectionBlock.vue'
   margin-top: 2.5rem;
 }
 
-@media (max-width: 760px) {
-  .hero {
-    min-height: calc(100svh - 7rem);
-    padding-top: 3rem;
-  }
-}
+/* Bigger tap area without moving the line spacing */
+.hero-email { margin-block: -0.625rem; }
 
-/* Short phones: the wrapped nav leaves no room for a full-height hero */
-@media (max-width: 760px) and (max-height: 700px) {
-  .hero {
-    min-height: 0;
-    padding-top: 2rem;
-  }
+@media (max-width: 760px) {
+  .hero { padding-top: 3rem; }
 }
 </style>
