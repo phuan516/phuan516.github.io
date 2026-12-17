@@ -1,29 +1,15 @@
 <template>
-  <section id="experience" class="section">
-    <SectionBlock prompt="$ git log --author=peter" label="Experience" />
-    <article
-      v-for="(exp, i) in resume.experience"
-      :key="i"
-      :class="['exp-item', { 'exp-item--last': i === resume.experience.length - 1 }]"
-    >
-      <div class="exp-commit">
-        <span class="c-accent">commit</span> {{ exp.period.toLowerCase() }} · {{ exp.location }}
-      </div>
-      <div class="exp-role">
-        {{ exp.role }} <span class="c-muted">@</span> <span class="c-accent">{{ exp.company }}</span>
-      </div>
+  <SectionBlock id="experience" label="Experience">
+    <article v-for="exp in resume.experience" :key="exp.company" class="exp-item">
+      <h3 class="exp-role">{{ exp.role }}</h3>
+      <p class="exp-company">{{ exp.company }}</p>
+      <p class="muted">{{ exp.period }}, {{ exp.location }}</p>
       <ul class="exp-bullets">
-        <li v-for="(b, j) in exp.bullets" :key="j" class="exp-bullet">
-          <span class="c-green exp-plus" aria-hidden="true">+</span>
-          <span class="exp-bullet-text">{{ b }}</span>
-        </li>
+        <li v-for="b in exp.bullets" :key="b">{{ b }}</li>
       </ul>
-      <div class="exp-tags">
-        <span class="c-muted">tags:</span>
-        <span v-for="(s, k) in exp.stack" :key="k" class="exp-tag">{{ s.toLowerCase() }}</span>
-      </div>
+      <p class="muted">{{ exp.stack.join(', ') }}</p>
     </article>
-  </section>
+  </SectionBlock>
 </template>
 
 <script setup>
@@ -32,28 +18,18 @@ import SectionBlock from './SectionBlock.vue'
 </script>
 
 <style scoped>
-.exp-item {
-  margin-bottom: 28px;
-  padding-bottom: 28px;
-  border-bottom: 1px dashed var(--line);
+.exp-item + .exp-item { margin-top: var(--gap-item); }
+
+.exp-role,
+.exp-company {
+  font-size: var(--text-lg);
+  line-height: 1.35;
 }
-.exp-item--last { border-bottom: none; padding-bottom: 0; }
+.exp-company { margin-bottom: var(--gap-tight); }
 
-.exp-commit { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-.exp-role { font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
-
-.exp-bullets { list-style: none; padding: 0; margin: 12px 0 0; }
-.exp-bullet { display: flex; gap: 10px; margin-bottom: 6px; font-size: 14px; line-height: 1.6; }
-.exp-plus { flex-shrink: 0; font-weight: 600; }
-.exp-bullet-text { color: var(--ink); opacity: 0.92; }
-
-.exp-tags {
-  margin-top: 12px;
-  font-size: 11px;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 12px;
+.exp-bullets {
+  display: grid;
+  gap: 0.75rem;
+  margin: var(--gap) 0;
 }
-.exp-tag { color: var(--ink); opacity: 0.75; }
 </style>

@@ -1,44 +1,37 @@
 <template>
-  <div class="section-hd">
-    <span class="section-prompt">{{ prompt }}</span>
-    <div class="section-rule" aria-hidden="true"></div>
-    <span class="section-label">{{ label }}</span>
-  </div>
+  <section :id="id" class="section grid" :aria-labelledby="`${id}-heading`">
+    <h2 :id="`${id}-heading`" class="section-heading">{{ label }}</h2>
+    <div class="section-body"><slot /></div>
+  </section>
 </template>
 
 <script setup>
-defineProps({ prompt: { type: String, required: true }, label: { type: String, required: true } })
+defineProps({ id: { type: String, required: true }, label: { type: String, required: true } })
 </script>
 
 <style scoped>
-.section-hd {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 22px;
+.section {
+  padding-top: 2rem;
+  margin-bottom: calc(var(--gap-section) - 2rem);
 }
 
-.section-prompt {
-  font-size: 12.5px;
-  color: var(--green);
-  white-space: nowrap;
+.section-heading {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  font-size: var(--text-xl);
+  line-height: 1;
 }
 
-.section-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+.section-body {
+  min-width: 0;
+  max-width: 44rem;
 }
 
-.section-label {
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-  .section-prompt { font-size: 11px; }
+@media (max-width: 760px) {
+  .section-heading {
+    position: static;
+    margin-bottom: 2.5rem;
+  }
 }
 </style>
