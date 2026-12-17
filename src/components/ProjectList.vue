@@ -23,10 +23,12 @@
         <a v-if="p.link" :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span v-if="!p.site && !p.link" class="muted">{{ p.status }}</span>
       </p>
-      <div v-show="openName === p.name" :id="detailId(p)" class="project-detail">
-        <p>{{ p.detail }}</p>
-        <p class="muted">{{ p.stack.join(', ') }}</p>
-        <p v-if="p.site || p.link" class="muted">{{ p.status }}</p>
+      <div :id="detailId(p)" class="project-detail">
+        <div class="project-detail-inner">
+          <p>{{ p.detail }}</p>
+          <p class="muted">{{ p.stack.join(', ') }}</p>
+          <p v-if="p.site || p.link" class="muted">{{ p.status }}</p>
+        </div>
       </div>
     </li>
   </ul>
@@ -49,7 +51,7 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
 }
 
 .project {
-  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color var(--dur) var(--ease-out);
 }
 
 .project-head {
@@ -71,6 +73,7 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
 
 .project-toggle {
   align-self: center;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -84,11 +87,14 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
   fill: none;
   stroke: currentColor;
   stroke-width: 1.25;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
+.project-toggle:hover .project-icon { transform: rotate(90deg); }
+.project--open .project-icon { transform: rotate(180deg); }
 
 .project-icon-bar {
   transform-origin: center;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 .project--open .project-icon-bar { transform: scaleY(0); }
 
@@ -102,11 +108,37 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
   font-size: var(--text-sm);
 }
 
+/* Closed rows keep the description in the DOM at zero height, so opening can slide */
 .project-detail {
   display: grid;
-  gap: 0.75rem;
-  padding: var(--gap) calc(var(--gap) + 1rem) 0.5rem 0;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s linear var(--dur);
 }
+
+.project--open .project-detail {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out) 0.08s,
+    visibility 0s;
+}
+
+.project-detail-inner {
+  display: grid;
+  gap: 0.75rem;
+  min-height: 0;
+  overflow: hidden;
+  padding-right: calc(var(--gap) + 1rem);
+}
+.project-detail-inner > :first-child { margin-top: var(--gap); }
+.project-detail-inner > :last-child { margin-bottom: 0.5rem; }
 
 /* Emphasis by subtraction: the open project stays black, the rest recede */
 .project-list--focus .project:not(.project--open):not(:hover, :focus-within) {
@@ -115,11 +147,15 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
 
 @media (max-width: 760px) {
   .project-blurb,
-  .project-detail { padding-right: 0; }
+  .project-detail-inner { padding-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project,
+  .project-icon,
   .project-icon-bar { transition: none; }
+  .project-detail,
+  .project--open .project-detail {
+    transition: opacity var(--dur-fast) linear, visibility 0s;
+  }
 }
 </style>

@@ -10,8 +10,14 @@
   --gap-item: clamp(3.5rem, 7vw, 5.5rem);
   --gap-section: clamp(7rem, 16vw, 13rem);
   --gutter: clamp(1.25rem, 5vw, 4rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.35s;
+  --dur-slow: 0.45s;
 }
 
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #ffffff;

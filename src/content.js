@@ -21,7 +21,7 @@ export const resume = {
       location: 'Calgary, AB',
       bullets: [
         'Owned product design, UI/UX, and full-stack build in TypeScript on a Next.js frontend and microservice backend across two embedded client engagements, running discovery, interviewing stakeholders, and auditing existing codebases and processes to identify pain points before shipping rapid prototypes to validate direction.',
-        "Uncovered through prototyping that a client's proposed process redesign didn't match their actual needs, and designed and delivered a revised solution that better fit their workflow.",
+        "Uncovered through prototyping that a client’s proposed process redesign didn’t match their actual needs, and designed and delivered a revised solution that better fit their workflow.",
         'Used AI coding tools (Claude) for rapid prototyping across both engagements, accelerating client sign-off cycles.',
         'Navigated frequent shifts in client requirements and design direction, managing scope conversations to keep delivery aligned with stakeholder intent.',
       ],
@@ -104,7 +104,7 @@ export const resume = {
       name: 'StepKit',
       blurb: 'Free step-by-step 3D build guides for IKEA furniture.',
       detail:
-        "Search by product name or article number, then follow the build in 3D one step at a time. Every guide is checked by hand against IKEA's own manual. Not affiliated with IKEA.",
+        "Search by product name or article number, then follow the build in 3D one step at a time. Every guide is checked by hand against IKEA’s own manual. Not affiliated with IKEA.",
       stack: ['TypeScript', 'Astro', 'Three.js'],
       year: '2026',
       site: 'stepkit.wizardindustries.app',
@@ -195,7 +195,7 @@ export const resume = {
     },
     {
       name: '100 Weeks CSS',
-      blurb: "Working through Matthias Martin's 100 days CSS challenge.",
+      blurb: "Working through Matthias Martin’s 100 days CSS challenge.",
       detail:
         'Pure-CSS scenes, animations, and illustrations — one entry per challenge prompt, in vanilla HTML/CSS/JS.',
       stack: ['HTML', 'CSS', 'JavaScript'],
@@ -243,7 +243,7 @@ export const resume = {
       status: 'Active',
     },
     {
-      name: "Third Time's a Charm",
+      name: "Third Time’s a Charm",
       blurb: 'Game-jam final project — built in Godot to learn a new engine.',
       detail:
         'Final project for a game development course. Chose Godot specifically to pick up a new language and engine inside the timebox.',

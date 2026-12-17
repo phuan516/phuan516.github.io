@@ -1,9 +1,9 @@
 <template>
-  <nav class="nav" aria-label="Site navigation">
+  <nav id="top" class="nav" aria-label="Site navigation">
     <ul class="nav-links">
-      <li v-for="link in links" :key="link.id"><a :href="`#${link.id}`">{{ link.label }}</a></li>
+      <li v-for="link in links" :key="link.id"><a :href="`#${link.id}`" class="link--quiet link--target">{{ link.label }}</a></li>
     </ul>
-    <button class="theme-btn" :aria-label="`Switch to ${other.toLowerCase()} theme`" @click="$emit('toggle-theme')">{{ other }}</button>
+    <button class="theme-btn link link--quiet link--target" :aria-label="`Switch to ${other.toLowerCase()} theme`" @click="$emit('toggle-theme', $event.currentTarget)">{{ other }}</button>
   </nav>
 </template>
 
@@ -32,7 +32,7 @@ const links = [
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--gap);
-  padding-top: 1.25rem;
+  padding-top: 0.75rem;
   font-size: var(--text-sm);
 }
 
@@ -42,17 +42,4 @@ const links = [
   column-gap: 1.75rem;
 }
 
-.nav a,
-.theme-btn {
-  display: block;
-  padding: 0.5rem 0;
-  text-decoration: none;
-}
-
-.nav a:hover,
-.theme-btn:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
 </style>
