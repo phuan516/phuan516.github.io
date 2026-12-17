@@ -9,21 +9,13 @@
 
 <script setup>
 import { computed } from 'vue'
+import { sections as links } from '../sections.js'
 
 const props = defineProps({ theme: { type: String, required: true } })
 defineEmits(['toggle-theme'])
 
 const other = computed(() => (props.theme === 'dark' ? 'Light' : 'Dark'))
 
-const links = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'volunteering', label: 'Volunteering' },
-  { id: 'education', label: 'Education' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-]
 </script>
 
 <style scoped>
@@ -34,6 +26,15 @@ const links = [
   gap: var(--gap);
   padding-top: 0.75rem;
   font-size: var(--text-sm);
+}
+
+/* Phones and short screens: the section bar takes over; this keeps its space and the #top anchor */
+@media not ((min-width: 761px) and (min-height: 560px)) {
+  .nav {
+    visibility: hidden;
+    height: var(--bar-h);
+    overflow: hidden;
+  }
 }
 
 .nav-links {
