@@ -2,7 +2,7 @@
   <SectionBlock id="projects" label="Projects">
     <ProjectList :projects="active" :open-name="openName" @toggle="toggle" />
     <details class="archived">
-      <summary class="archived-summary">Archived projects ({{ archived.length }})</summary>
+      <summary class="archived-summary"><span class="link">Archived projects ({{ archived.length }})</span></summary>
       <ProjectList :projects="archived" :open-name="openName" class="archived-list" @toggle="toggle" />
     </details>
   </SectionBlock>
@@ -25,17 +25,12 @@ const toggle = (name) => { openName.value = openName.value === name ? null : nam
 .archived { margin-top: 2.5rem; }
 
 .archived-summary {
+  display: block;
   width: fit-content;
-  padding: 0.5rem 0;
   list-style: none;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--muted);
-  text-underline-offset: 0.25em;
 }
 .archived-summary::-webkit-details-marker { display: none; }
-.archived-summary:hover { text-decoration-color: currentColor; }
 
 .archived-list { margin-top: 2rem; }
 </style>

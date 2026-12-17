@@ -1,8 +1,8 @@
 <template>
   <header class="hero">
     <h1 class="hero-title">
-      <span>Hello, I'm {{ resume.name }}.</span>
-      <span>A {{ resume.role.toLowerCase() }}.</span>
+      <span class="hero-line"><span>Hello, I’m {{ resume.name }}.</span></span>
+      <span class="hero-line"><span>A {{ resume.role.toLowerCase() }}.</span></span>
     </h1>
     <div class="hero-facts grid">
       <ul>
@@ -45,7 +45,33 @@ import SectionBlock from './SectionBlock.vue'
   letter-spacing: -0.035em;
   margin-left: -0.05em;
 }
-.hero-title span { display: block; }
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.hero-line > span { display: block; }
+
+/* Opening moment: each line rises out of its own mask, then the facts settle in */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span { animation: hero-rise 0.9s var(--ease-out) both; }
+  .hero-line:nth-child(2) > span { animation-delay: 0.09s; }
+  .hero-facts { animation: hero-fade 0.8s var(--ease-out) 0.45s both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-facts { animation: hero-fade 0.5s ease-out both; }
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(105%); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
 
 .hero-facts {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
