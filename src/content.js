@@ -101,6 +101,26 @@ export const resume = {
   ],
   projects: [
     {
+      name: 'StepKit',
+      blurb: 'Free step-by-step 3D build guides for IKEA furniture.',
+      detail:
+        "Search by product name or article number, then follow the build in 3D one step at a time. Every guide is checked by hand against IKEA's own manual. Not affiliated with IKEA.",
+      stack: ['TypeScript', 'Astro', 'Three.js'],
+      year: '2026',
+      site: 'stepkit.wizardindustries.app',
+      status: 'Active',
+    },
+    {
+      name: 'Roll for Par',
+      blurb: 'A daily pencil-and-paper golf game in the browser.',
+      detail:
+        'Roll the die and play nine holes, one round a day. Everyone gets the same course, and a practice mode plays any course from a seed. A plain static page with no build step and no dependencies.',
+      stack: ['JavaScript', 'HTML', 'CSS'],
+      year: '2026',
+      site: 'rollforpar.wizardindustries.app',
+      status: 'Active',
+    },
+    {
       name: 'On The Line',
       blurb: 'A goal-accountability app — stake something on a goal, name a friend as referee.',
       detail:
