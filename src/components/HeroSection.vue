@@ -64,6 +64,9 @@ import SectionBlock from './SectionBlock.vue'
 }
 
 @media (max-width: 760px) {
-  .hero { min-height: calc(100svh - 7rem); }
+  .hero {
+    min-height: calc(100svh - 7rem);
+    padding-top: 3rem;
+  }
 }
 </style>

@@ -91,6 +91,11 @@ defineProps({ projects: { type: Array, required: true } })
   }
 }
 
+@media (max-width: 760px) {
+  .project-blurb { grid-column: 1 / -1; }
+  .project-detail { padding-right: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-summary,
   .project-icon-bar { transition: none; }
