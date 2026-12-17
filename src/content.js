@@ -127,7 +127,6 @@ export const resume = {
         'Set a goal, put something on the line, and have a friend judge whether you followed through. Backed by Postgres via Prisma, with email/password and optional Google OAuth login.',
       stack: ['TypeScript', 'Next.js', 'Prisma', 'tRPC'],
       year: '2026',
-      link: 'github.com/phuan516/On-The-Line',
       site: 'ontheline.wizardindustries.app',
       status: 'Active',
     },
