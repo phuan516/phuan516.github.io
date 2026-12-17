@@ -1,43 +1,62 @@
 <template>
-  <div class="project-list">
-    <details v-for="p in projects" :key="p.name" name="project" class="project">
-      <summary class="project-summary">
+  <ul :class="['project-list', { 'project-list--focus': openName }]">
+    <li v-for="p in projects" :key="p.name" :class="['project', { 'project--open': openName === p.name }]">
+      <div class="project-head">
         <h3 class="project-name">{{ p.name }}</h3>
         <span class="project-year">{{ p.year }}</span>
-        <span class="project-blurb">{{ p.blurb }}</span>
-        <svg class="project-icon" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2 8h12" />
-          <path class="project-icon-bar" d="M8 2v12" />
-        </svg>
-      </summary>
-      <div class="project-detail">
+        <button
+          class="project-toggle"
+          :aria-expanded="openName === p.name"
+          :aria-controls="detailId(p)"
+          :aria-label="`More about ${p.name}`"
+          @click="$emit('toggle', p.name)"
+        >
+          <svg class="project-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 8h12" />
+            <path class="project-icon-bar" d="M8 2v12" />
+          </svg>
+        </button>
+      </div>
+      <p class="project-blurb">{{ p.blurb }}</p>
+      <p class="project-links">
+        <a v-if="p.site" :href="`https://${p.site}`" target="_blank" rel="noopener noreferrer">Live site</a>
+        <a :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      <div v-show="openName === p.name" :id="detailId(p)" class="project-detail">
         <p>{{ p.detail }}</p>
         <p class="muted">{{ p.stack.join(', ') }}</p>
         <p class="muted">{{ p.status }}</p>
-        <a :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">{{ p.link }}</a>
       </div>
-    </details>
-  </div>
+    </li>
+  </ul>
 </template>
 
 <script setup>
-defineProps({ projects: { type: Array, required: true } })
+defineProps({
+  projects: { type: Array, required: true },
+  openName: { type: String, default: null },
+})
+defineEmits(['toggle'])
+
+const detailId = (p) => `project-${p.link.split('/').pop()}`
 </script>
 
 <style scoped>
-.project-summary {
+.project-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 1rem;
-  column-gap: var(--gap);
-  align-items: baseline;
-  padding: 1rem 0;
-  list-style: none;
-  cursor: pointer;
+  gap: 2.25rem;
+}
+
+.project {
   transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.project-summary::-webkit-details-marker { display: none; }
 
-.project:first-child > .project-summary { padding-top: 0; }
+.project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: var(--gap);
+  align-items: baseline;
+}
 
 .project-name {
   font-size: var(--text-lg);
@@ -45,22 +64,22 @@ defineProps({ projects: { type: Array, required: true } })
 }
 
 .project-year {
-  grid-column: 2;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 
-.project-blurb {
-  grid-column: 1;
-  grid-row: 2;
+.project-toggle {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.875rem -0.875rem -0.875rem 0;
 }
 
 .project-icon {
-  grid-column: 3;
-  grid-row: 1;
   width: 1rem;
   height: 1rem;
-  align-self: center;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.25;
@@ -70,34 +89,36 @@ defineProps({ projects: { type: Array, required: true } })
   transform-origin: center;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.project[open] .project-icon-bar { transform: scaleY(0); }
+.project--open .project-icon-bar { transform: scaleY(0); }
+
+.project-blurb { padding-right: calc(var(--gap) + 1rem); }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-top: var(--gap-tight);
+  font-size: var(--text-sm);
+}
 
 .project-detail {
   display: grid;
   gap: 0.75rem;
-  justify-items: start;
-  padding: 0.5rem calc(var(--gap) + 1rem) 2rem 0;
-  overflow-wrap: anywhere;
+  padding: var(--gap) calc(var(--gap) + 1rem) 0.5rem 0;
 }
 
-/* Emphasis by subtraction: the project in focus stays black, the rest recede */
-.project-list:has(.project[open]) .project:not([open]) > .project-summary:not(:hover, :focus-visible) {
+/* Emphasis by subtraction: the open project stays black, the rest recede */
+.project-list--focus .project:not(.project--open):not(:hover, :focus-within) {
   color: var(--muted);
 }
 
-@media (hover: hover) {
-  .project-list:has(.project-summary:hover) .project:not([open]) > .project-summary:not(:hover, :focus-visible) {
-    color: var(--muted);
-  }
-}
-
 @media (max-width: 760px) {
-  .project-blurb { grid-column: 1 / -1; }
+  .project-blurb,
   .project-detail { padding-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-summary,
+  .project,
   .project-icon-bar { transition: none; }
 }
 </style>

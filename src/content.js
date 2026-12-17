@@ -97,6 +97,7 @@ export const resume = {
       stack: ['TypeScript', 'Next.js', 'Prisma', 'tRPC'],
       year: '2026',
       link: 'github.com/phuan516/On-The-Line',
+      site: 'ontheline.wizardindustries.app',
       status: 'Active',
     },
     {
@@ -117,6 +118,7 @@ export const resume = {
       stack: ['TypeScript', 'Next.js', 'React'],
       year: '2026',
       link: 'github.com/phuan516/Inventori',
+      site: 'inventori.wizardindustries.app',
       status: 'Active',
     },
     {
@@ -127,6 +129,7 @@ export const resume = {
       stack: ['TypeScript'],
       year: '2025',
       link: 'github.com/phuan516/Stack',
+      site: 'fullypacked.vercel.app',
       status: 'Active',
     },
     {
@@ -137,6 +140,7 @@ export const resume = {
       stack: ['TypeScript', 'Next.js', 'Tailwind', 'Zustand'],
       year: '2025',
       link: 'github.com/phuan516/Budget',
+      site: 'ledger.wizardindustries.app',
       status: 'Active',
     },
     {
@@ -157,6 +161,7 @@ export const resume = {
       stack: ['TypeScript', 'Shell', 'Docker'],
       year: '2024',
       link: 'github.com/phuan516/LiveTerm-Personal',
+      site: 'peterhuang.vercel.app',
       status: 'Active',
     },
     {
@@ -195,6 +200,7 @@ export const resume = {
       stack: ['HTML', 'CSS', 'JavaScript', 'SCSS'],
       year: '2023',
       link: 'github.com/phuan516/Frontend-Hiring-Challenge',
+      site: '9c50e917.vercel.app',
       status: 'Archived',
     },
     {
@@ -204,6 +210,7 @@ export const resume = {
       stack: ['TypeScript', 'JavaScript'],
       year: '2024',
       link: 'github.com/phuan516/random-stuff',
+      site: 'random-stuff-phuan516.vercel.app',
       status: 'Active',
     },
     {

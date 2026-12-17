@@ -56,7 +56,7 @@ None. No shadows, rules, boxes or badges.
 
 ## Components
 - **Section:** 1:2 grid, name pinned left while content scrolls right. Collapses to one column at 760px.
-- **Project:** native `<details>`, one open at a time. The others turn grey.
+- **Project:** name, year, blurb and links always visible; the + button opens the description, one at a time, and the others turn grey.
 - **Links:** 1px grey underline that takes the text colour on hover. Navigation underlines on hover only.
 
 ## Do's and Don'ts
