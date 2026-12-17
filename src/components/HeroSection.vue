@@ -1,23 +1,27 @@
 <template>
-  <section id="about" class="section hero">
-    <div class="about-hello"># Hello,</div>
-    <h1 class="about-h1">
-      I'm <span class="c-accent">{{ resume.name }}</span>.<br />
-      A {{ resume.role.toLowerCase() }}.
+  <header class="hero">
+    <h1 class="hero-title">
+      <span>Hello, I'm {{ resume.name }}.</span>
+      <span>A {{ resume.role.toLowerCase() }}.</span>
     </h1>
+    <div class="hero-facts grid">
+      <ul>
+        <li>{{ resume.location }}</li>
+        <li>Open to relocation</li>
+      </ul>
+      <ul class="accent">
+        <li>{{ resume.status }}</li>
+        <li><a :href="`mailto:${resume.email}`">{{ resume.email }}</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <SectionBlock id="about" label="About">
     <p class="about-intro">{{ resume.intro }}</p>
-    <div class="about-badges">
-      <span class="badge"><span class="c-green">●</span> {{ resume.status }}</span>
-      <span class="badge">↗ Open to relocation</span>
-      <span class="badge">⌖ {{ resume.location }}</span>
+    <div class="about-lines">
+      <p v-for="line in resume.about" :key="line">{{ line }}</p>
     </div>
-    <SectionBlock class="whoami-hd" prompt="$ whoami" label="About" />
-    <div class="about-comments">
-      <div v-for="(line, i) in resume.about" :key="i" class="about-comment">
-        <span class="c-accent">// </span><span class="about-comment-body">{{ line }}</span>
-      </div>
-    </div>
-  </section>
+  </SectionBlock>
 </template>
 
 <script setup>
@@ -26,49 +30,51 @@ import SectionBlock from './SectionBlock.vue'
 </script>
 
 <style scoped>
-.hero { margin-bottom: 72px; }
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100svh - 4rem);
+  padding: 6rem 0 3rem;
+  margin-bottom: var(--gap-section);
+}
 
-.about-hello { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-
-.about-h1 {
-  font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
-  font-size: clamp(42px, 7vw, 68px);
-  font-weight: 400;
+.hero-title {
+  font-size: var(--text-display);
   line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 28px;
+  letter-spacing: -0.035em;
+  margin-left: -0.05em;
+}
+.hero-title span { display: block; }
+
+.hero-facts {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  row-gap: var(--gap);
 }
 
 .about-intro {
-  max-width: 62ch;
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--ink);
-  opacity: 0.92;
+  font-size: var(--text-lg);
+  line-height: 1.5;
 }
 
-.about-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-  font-size: 12px;
+.about-lines {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
 }
 
-.badge {
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--muted);
+@media (max-width: 760px) {
+  .hero {
+    min-height: calc(100svh - 7rem);
+    padding-top: 3rem;
+  }
 }
 
-.whoami-hd { margin-top: 32px; }
-
-.about-comments {
-  padding-left: 16px;
-  border-left: 2px solid var(--line);
+/* Short phones: the wrapped nav leaves no room for a full-height hero */
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero {
+    min-height: 0;
+    padding-top: 2rem;
+  }
 }
-
-.about-comment { margin-bottom: 6px; }
-.about-comment-body { color: var(--ink); opacity: 0.88; }
 </style>
