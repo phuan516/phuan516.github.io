@@ -3,8 +3,9 @@
     <NavBar :theme="theme" @toggle-theme="toggleTheme" />
     <main>
       <HeroSection />
-      <ExperienceSection />
+      <ExperienceSection id="experience" label="Experience" :items="resume.experience" />
       <ProjectsSection />
+      <ExperienceSection id="volunteering" label="Volunteering" :items="resume.volunteer" />
       <EducationSection />
       <SkillsSection />
       <ContactSection />
@@ -14,6 +15,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { resume } from './content.js'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'

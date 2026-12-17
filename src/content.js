@@ -87,6 +87,18 @@ export const resume = {
       stack: ['React', 'TypeScript'],
     },
   ],
+  volunteer: [
+    {
+      role: 'Volunteer',
+      company: 'Calgary Chinese Evangelical Free Church',
+      period: 'Jul 2012 — Present',
+      location: 'Calgary, AB',
+      bullets: [
+        'Progressed from Station Helper to Station Leader, independently managing activity planning, resource procurement, and mentoring new leaders through onboarding.',
+      ],
+      stack: [],
+    },
+  ],
   projects: [
     {
       name: 'On The Line',
@@ -106,8 +118,7 @@ export const resume = {
         'Lessons and units teach poker fundamentals through hands-on practice, with per-user progress tracked via a custom auth system and MongoDB.',
       stack: ['TypeScript', 'Next.js', 'MongoDB'],
       year: '2026',
-      link: 'github.com/phuan516/Pocket-Aces',
-      status: 'Active',
+      status: 'Work in progress',
     },
     {
       name: 'Inventori',
@@ -232,9 +243,10 @@ export const resume = {
     },
   ],
   skills: {
+    'Software Development': ['Full Stack Development', 'Object-Oriented Programming', 'Prototyping', 'Web Performance Optimization', 'Responsive Design', 'Data Structures and Algorithms'],
     Languages: ['JavaScript', 'TypeScript', 'Java', 'Python', 'HTML', 'CSS', 'SQL'],
-    Frameworks: ['ReactJS', 'Next.js', 'GraphQL', 'REST API', 'Vue'],
-    Tools: ['Figma', 'Jest', 'Git', 'GitHub', 'AWS', 'GCP', 'Vercel', 'Claude Code', 'Ollama', 'Azure DevOps', 'Jenkins'],
+    Frameworks: ['ReactJS', 'Next.js', 'GraphQL', 'REST API', 'Vue', 'ExpressJS', 'NodeJS'],
+    Tools: ['Figma', 'Jest', 'Git', 'GitHub', 'AWS', 'GCP', 'Vercel', 'Claude Code', 'Ollama', 'Azure DevOps', 'Jenkins', 'Chrome DevTools', 'GitLab'],
     Databases: ['MySQL', 'MongoDB', 'PostgreSQL'],
   },
 }

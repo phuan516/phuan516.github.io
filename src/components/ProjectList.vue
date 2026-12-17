@@ -20,12 +20,13 @@
       <p class="project-blurb">{{ p.blurb }}</p>
       <p class="project-links">
         <a v-if="p.site" :href="`https://${p.site}`" target="_blank" rel="noopener noreferrer">Live site</a>
-        <a :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a v-if="p.link" :href="`https://${p.link}`" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span v-if="!p.site && !p.link" class="muted">{{ p.status }}</span>
       </p>
       <div v-show="openName === p.name" :id="detailId(p)" class="project-detail">
         <p>{{ p.detail }}</p>
         <p class="muted">{{ p.stack.join(', ') }}</p>
-        <p class="muted">{{ p.status }}</p>
+        <p v-if="p.site || p.link" class="muted">{{ p.status }}</p>
       </div>
     </li>
   </ul>
@@ -38,7 +39,7 @@ defineProps({
 })
 defineEmits(['toggle'])
 
-const detailId = (p) => `project-${p.link.split('/').pop()}`
+const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 </script>
 
 <style scoped>

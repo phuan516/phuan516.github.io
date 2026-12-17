@@ -69,4 +69,12 @@ import SectionBlock from './SectionBlock.vue'
     padding-top: 3rem;
   }
 }
+
+/* Short phones: the wrapped nav leaves no room for a full-height hero */
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero {
+    min-height: 0;
+    padding-top: 2rem;
+  }
+}
 </style>
