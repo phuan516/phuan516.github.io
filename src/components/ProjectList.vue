@@ -26,6 +26,31 @@
       <div :id="detailId(p)" class="project-detail">
         <div class="project-detail-inner">
           <p>{{ p.detail }}</p>
+          <figure v-if="p.shots" class="project-shots">
+            <button class="project-shot" :aria-label="`Enlarge ${p.shots[0].label}`" @click="$emit('view', p, 0)">
+              <img :src="src(p.shots[0])" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            </button>
+            <div v-if="p.shots.length > 1" class="project-shots-row">
+              <button
+                v-for="(shot, i) in p.shots.slice(1)"
+                :key="shot.file"
+                class="project-shot"
+                :aria-label="`Enlarge ${shot.label}`"
+                :style="{ flexGrow: isPhone(shot) ? 390 / 844 : 1200 / 750 }"
+                @click="$emit('view', p, i + 1)"
+              >
+                <img
+                  :src="src(shot)"
+                  alt=""
+                  :width="isPhone(shot) ? 390 : 1200"
+                  :height="isPhone(shot) ? 844 : 750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </div>
+            <figcaption class="muted" aria-hidden="true">{{ caption(p.shots) }}</figcaption>
+          </figure>
           <p class="muted">{{ p.stack.join(', ') }}</p>
           <p v-if="p.site || p.link" class="muted">{{ p.status }}</p>
         </div>
@@ -39,9 +64,14 @@ defineProps({
   projects: { type: Array, required: true },
   openName: { type: String, default: null },
 })
-defineEmits(['toggle'])
+defineEmits(['toggle', 'view'])
 
 const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+const isPhone = (shot) => shot.file.endsWith('-mobile')
+const src = (shot) => `./projects/${shot.file}.webp`
+// Labels read as one list, so only the first keeps its capital (acronyms like WCAG stay)
+const caption = (shots) =>
+  shots.map((s, i) => (i && !/^[A-Z0-9]{2}/.test(s.label) ? s.label[0].toLowerCase() + s.label.slice(1) : s.label)).join(', ')
 </script>
 
 <style scoped>
@@ -140,6 +170,38 @@ const detailId = (p) => `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '
   padding-right: calc(var(--gap) + 1rem);
 }
 .project-detail-inner > :first-child { margin-top: var(--gap); }
+
+/* Lead shot spans the column; the rest share one row, each growing by its aspect ratio so all end up the same height */
+.project-shots {
+  display: grid;
+  gap: var(--gap-tight);
+  margin: var(--gap-tight) 0 0;
+}
+.project-shots-row {
+  display: flex;
+  gap: var(--gap-tight);
+}
+.project-shots-row .project-shot {
+  flex-basis: 0;
+  min-width: 0;
+}
+.project-shot {
+  display: block;
+  cursor: zoom-in;
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  outline-offset: -1px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.project-shot:hover img { opacity: 0.85; }
+.project-shots figcaption {
+  margin-top: calc(var(--gap-tight) - 0.25rem);
+  font-size: var(--text-sm);
+}
 .project-detail-inner > :last-child { margin-bottom: 0.5rem; }
 
 /* Emphasis by subtraction: the open project stays black, the rest recede */
