@@ -108,6 +108,12 @@ export const resume = {
       stack: ['TypeScript', 'Astro', 'Three.js'],
       year: '2026',
       site: 'stepkit.wizardindustries.app',
+      shots: [
+        { file: 'stepkit-guide', label: 'A KALLAX step in 3D with a close-up of the part' },
+        { file: 'stepkit-guide-bed', label: 'Attaching the braces on a MALM bed frame' },
+        { file: 'stepkit-guide-mobile', label: 'Following a guide on a phone' },
+        { file: 'stepkit-desktop', label: 'Find a guide by name or article number' },
+      ],
       status: 'Active',
     },
     {
@@ -118,6 +124,11 @@ export const resume = {
       stack: ['JavaScript', 'HTML', 'CSS'],
       year: '2026',
       site: 'rollforpar.wizardindustries.app',
+      shots: [
+        { file: 'roll-for-par-shot', label: 'Picking where to hit after the roll' },
+        { file: 'roll-for-par-scorecard', label: 'Hole 3, scorecard filling in' },
+        { file: 'roll-for-par-shot-mobile', label: 'On a phone' },
+      ],
       status: 'Active',
     },
     {
@@ -128,6 +139,12 @@ export const resume = {
       stack: ['TypeScript', 'Next.js', 'Prisma', 'tRPC'],
       year: '2026',
       site: 'ontheline.wizardindustries.app',
+      shots: [
+        { file: 'on-the-line-dashboard', label: 'Goals and stakes with a check-in to review' },
+        { file: 'on-the-line-new-goal', label: 'Setting up a new goal' },
+        { file: 'on-the-line-ledger', label: 'Who owes whom' },
+        { file: 'on-the-line-dashboard-mobile', label: 'Dashboard on a phone' },
+      ],
       status: 'Active',
     },
     {
@@ -148,6 +165,12 @@ export const resume = {
       year: '2026',
       link: 'github.com/phuan516/Inventori',
       site: 'inventori.wizardindustries.app',
+      shots: [
+        { file: 'inventori-dashboard', label: 'Stock levels and low-stock alerts' },
+        { file: 'inventori-product', label: 'Editing a product with its margin and stock value' },
+        { file: 'inventori-sale', label: 'Ringing up a sale at the register' },
+        { file: 'inventori-desktop', label: 'Landing page' },
+      ],
       status: 'Active',
     },
     {
@@ -159,6 +182,9 @@ export const resume = {
       year: '2025',
       link: 'github.com/phuan516/Stack',
       site: 'fullypacked.vercel.app',
+      shots: [
+        { file: 'stack-packed', label: '86 items packed into 5 boxes in 3D' },
+      ],
       status: 'Active',
     },
     {
@@ -170,6 +196,11 @@ export const resume = {
       year: '2025',
       link: 'github.com/phuan516/Budget',
       site: 'ledger.wizardindustries.app',
+      shots: [
+        { file: 'ledger-overview', label: 'Monthly overview' },
+        { file: 'ledger-transactions', label: 'Adding and filtering transactions' },
+        { file: 'ledger-overview-mobile', label: 'Overview on a phone' },
+      ],
       status: 'Active',
     },
     {
@@ -191,6 +222,9 @@ export const resume = {
       year: '2024',
       link: 'github.com/phuan516/LiveTerm-Personal',
       site: 'peterhuang.vercel.app',
+      shots: [
+        { file: 'liveterm-commands', label: 'Running sumfetch and help' },
+      ],
       status: 'Active',
     },
     {
@@ -240,7 +274,7 @@ export const resume = {
       year: '2024',
       link: 'github.com/phuan516/random-stuff',
       site: 'random-stuff-phuan516.vercel.app',
-      status: 'Active',
+      status: 'Archived',
     },
     {
       name: "Third Time’s a Charm",

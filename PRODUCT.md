@@ -22,7 +22,7 @@ Peter Huang's portfolio and resume. It succeeds when a reader grasps role, exper
 Minimalist design, per https://tilda.education/en/web-design-styles#minimalism: few elements, monochrome, generous negative space, bold colour only to draw attention to something specific. No terminal theme.
 
 ## Evidence on Hand
-Employment history, 13 public GitHub projects, education and skills in `src/content.js`. No project screenshots, portrait or testimonials exist; do not fabricate them.
+Employment history, 13 public GitHub projects, education and skills in `src/content.js`. Real in-app screenshots of the live projects in `public/projects/` (captured December 2026 from the live sites, demo modes and test data). No portrait or testimonials exist; do not fabricate them.
 
 ## Product Principles
 - Experience and contact outrank everything else.
